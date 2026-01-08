@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climat et Saisons - Dialogue</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div class="panel">
+    <div class="voice-selector">
+        <div>
+            <label>Voz do Thomas (M):</label><br>
+            <select id="voice1"></select>
+        </div>
+        <div>
+            <label>Voz da Sophie (F):</label><br>
+            <select id="voice2"></select>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="btn-play" onclick="lireDialogue()">▶ Play</button>
+        <button class="btn-pause" onclick="pauseAudio()">⏸ Pause</button>
+        <button class="btn-play" onclick="resumeAudio()">⏯ Retomar</button>
+        <button class="btn-stop" onclick="stopAudio()">⏹ Parar</button>
+        <label>Vitesse:</label>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9">
+        <span id="rate-val">0.9x</span>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="column french-column">
+        <h2>Français</h2>
+        <div class="dialogue-line" id="fr-0" data-role="1"><span class="speaker-name">Thomas:</span> Quel temps fait-il aujourd'hui à Lyon, Sophie ?</div>
+        <div class="dialogue-line" id="fr-1" data-role="2"><span class="speaker-name">Sophie:</span> Il fait très beau et il y a du soleil. C'est le printemps !</div>
+        <div class="dialogue-line" id="fr-2" data-role="1"><span class="speaker-name">Thomas:</span> Quelle chance ! Ici à Paris, il pleut et il fait un peu froid.</div>
+        <div class="dialogue-line" id="fr-3" data-role="2"><span class="speaker-name">Sophie:</span> Oh, je n'aime pas la pluie. Je préfère quand il fait chaud en été.</div>
+        <div class="dialogue-line" id="fr-4" data-role="1"><span class="speaker-name">Thomas:</span> Moi aussi. Mais j'adore la neige en hiver pour faire du ski.</div>
+        <div class="dialogue-line" id="fr-5" data-role="2"><span class="speaker-name">Sophie:</span> C'est vrai. Chaque saison a son charme, même l'automne !</div>
+    </div>
+
+    <div class="column portuguese-column">
+        <h2>Portugais</h2>
+        <div class="translation-line" id="pt-0">Como está o tempo hoje em Lyon, Sophie?</div>
+        <div class="translation-line" id="pt-1">Está muito bonito e tem sol. É primavera!</div>
+        <div class="translation-line" id="pt-2">Que sorte! Aqui em Paris, está chovendo e faz um pouco de frio.</div>
+        <div class="translation-line" id="pt-3">Oh, eu não gosto da chuva. Prefiro quando faz calor no verão.</div>
+        <div class="translation-line" id="pt-4">Eu também. Mas adoro a neve no inverno para esquiar.</div>
+        <div class="translation-line" id="pt-5">É verdade. Cada estação tem seu charme, até o outono!</div>
+    </div>
+</div>
+
+<div class="grammar-section">
+    <h3>Grammaire: Le Temps et les Saisons</h3>
+    <div class="grammar-grid">
+        <div>
+            <h4>La Météo (O Tempo)</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Il fait beau / chaud</td><td>Está bonito / calor</td></tr>
+                <tr><td>Il fait froid</td><td>Está frio</td></tr>
+                <tr><td>Il pleut / Il neige</td><td>Está chovendo / nevando</td></tr>
+            </table>
+        </div>
+        <div>
+            <h4>Les Saisons (Estações)</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Le printemps / L'été</td><td>A primavera / O verão</td></tr>
+                <tr><td>L'automne</td><td>O outono</td></tr>
+                <tr><td>L'hiver</td><td>O inverno</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="tips">
+        <h4>💡 Dica:</h4>
+        <p>Para falar do clima, usamos o verbo <strong>"Faire"</strong> (Fazer). Ex: <em>"Il fait froid"</em> (Faz frio/Está frio). Quando algo cai do céu, usamos verbos específicos: <em>pleuvoir</em> (chover) e <em>neiger</em> (nevar).</p>
+    </div>
+</div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="index.html" style="text-decoration: none; color: #3498db; font-weight: bold;">← Retour au Menu Principal</a>
+    </div>
+
+    <script src="js/player.js"></script>
+</body>
+</html>

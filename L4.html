@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Au Restaurant / Au Café - Dialogue (A1)</title>
+    <meta name="description" content="Dialogue A1: commander au restaurant / café em français com tradução em português.">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div class="panel">
+    <div class="voice-selector">
+        <div>
+            <label>Voz do Thomas (M):</label><br>
+            <select id="voice1"></select>
+        </div>
+        <div>
+            <label>Voz da Sophie (F):</label><br>
+            <select id="voice2"></select>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="btn-play" onclick="lireDialogue()">▶ Play</button>
+        <button class="btn-pause" onclick="pauseAudio()">⏸ Pause</button>
+        <button class="btn-play" onclick="resumeAudio()">⏯ Retomar</button>
+        <button class="btn-stop" onclick="stopAudio()">⏹ Parar</button>
+        <label>Vitesse:</label>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9">
+        <span id="rate-val">0.9x</span>
+    </div>
+</div>
+
+<main class="main-container">
+    <div class="column french-column">
+        <h2>Français</h2>
+        <div class="dialogue-line" id="fr-0" data-role="1"><span class="speaker-name">Thomas:</span> Bonjour ! Une table pour combien ?</div>
+        <div class="dialogue-line" id="fr-1" data-role="2"><span class="speaker-name">Sophie:</span> Bonjour. Pour deux personnes, s'il vous plaît.</div>
+        <div class="dialogue-line" id="fr-2" data-role="1"><span class="speaker-name">Thomas:</span> Voici la carte. Voulez-vous quelque chose à boire ?</div>
+        <div class="dialogue-line" id="fr-3" data-role="2"><span class="speaker-name">Sophie:</span> Oui, un café et un verre d'eau, s'il vous plaît.</div>
+        <div class="dialogue-line" id="fr-4" data-role="1"><span class="speaker-name">Thomas:</span> Très bien. Vous désirez commander maintenant ?</div>
+        <div class="dialogue-line" id="fr-5" data-role="2"><span class="speaker-name">Sophie:</span> Je voudrais une salade et une soupe, s'il vous plaît.</div>
+        <div class="dialogue-line" id="fr-6" data-role="1"><span class="speaker-name">Thomas:</span> Très bien. C'est noté. Bon appétit !</div>
+        <div class="dialogue-line" id="fr-7" data-role="2"><span class="speaker-name">Sophie:</span> L'addition, s'il vous plaît.</div>
+        <div class="dialogue-line" id="fr-8" data-role="1"><span class="speaker-name">Thomas:</span> Voilà l'addition. Voulez-vous payer en espèces ou par carte ?</div>
+        <div class="dialogue-line" id="fr-9" data-role="2"><span class="speaker-name">Sophie:</span> Par carte, merci.</div>
+    </div>
+
+    <div class="column portuguese-column">
+        <h2>Portugais</h2>
+        <div class="translation-line" id="pt-0" lang="pt-BR">Bom dia! Uma mesa para quantas pessoas?</div>
+        <div class="translation-line" id="pt-1" lang="pt-BR">Bom dia. Para duas pessoas, por favor.</div>
+        <div class="translation-line" id="pt-2" lang="pt-BR">Aqui está o cardápio. Você quer algo para beber?</div>
+        <div class="translation-line" id="pt-3" lang="pt-BR">Sim, um café e um copo de água, por favor.</div>
+        <div class="translation-line" id="pt-4" lang="pt-BR">Muito bem. Deseja pedir agora?</div>
+        <div class="translation-line" id="pt-5" lang="pt-BR">Eu gostaria de uma salada e uma sopa, por favor.</div>
+        <div class="translation-line" id="pt-6" lang="pt-BR">Muito bem. Está anotado. Bom apetite!</div>
+        <div class="translation-line" id="pt-7" lang="pt-BR">A conta, por favor.</div>
+        <div class="translation-line" id="pt-8" lang="pt-BR">Aqui está a conta. Deseja pagar em dinheiro ou no cartão?</div>
+        <div class="translation-line" id="pt-9" lang="pt-BR">No cartão, obrigado.</div>
+    </div>
+</main>
+
+<section class="grammar-section">
+    <h3>Grammaire: Au restaurant (A1)</h3>
+    <div class="grammar-grid">
+        <div>
+            <h4>Phrases utiles</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Une table pour deux, s'il vous plaît.</td><td>Uma mesa para duas, por favor.</td></tr>
+                <tr><td>Je voudrais...</td><td>Eu gostaria de...</td></tr>
+                <tr><td>L'addition, s'il vous plaît.</td><td>A conta, por favor.</td></tr>
+            </table>
+        </div>
+        <div>
+            <h4>Vocabulaire</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>La carte / Le menu</td><td>O cardápio</td></tr>
+                <tr><td>Un café</td><td>Um café</td></tr>
+                <tr><td>L'addition</td><td>A conta</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="tips">
+        <h4>💡 Dica:</h4>
+        <p>Para pedir educadamente em francês, use "s'il vous plaît" no final da frase. "Je voudrais" é uma forma polida e simples para pedidos.</p>
+    </div>
+</section>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="index.html" style="text-decoration: none; color: #3498db; font-weight: bold;">← Retour ao Menu Principal</a>
+    </div>
+
+<script src="js/player.js"></script>
+</body>
+</html>

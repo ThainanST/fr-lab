@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routine et Heures - Dialogue</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div class="panel">
+    <div class="voice-selector">
+        <div>
+            <label>Voz do Thomas (M):</label><br>
+            <select id="voice1"></select>
+        </div>
+        <div>
+            <label>Voz da Sophie (F):</label><br>
+            <select id="voice2"></select>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="btn-play" onclick="lireDialogue()">▶ Play</button>
+        <button class="btn-pause" onclick="pauseAudio()">⏸ Pause</button>
+        <button class="btn-play" onclick="resumeAudio()">⏯ Retomar</button>
+        <button class="btn-stop" onclick="stopAudio()">⏹ Parar</button>
+        <label>Vitesse:</label>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9">
+        <span id="rate-val">0.9x</span>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="column french-column">
+        <h2>Français</h2>
+        <div class="dialogue-line" id="fr-0" data-role="1"><span class="speaker-name">Thomas:</span> Sophie, à quelle heure est-ce que tu te réveilles d'habitude ?</div>
+        <div class="dialogue-line" id="fr-1" data-role="2"><span class="speaker-name">Sophie:</span> Je me réveille à sept heures, mais je me lève à sept heures et quart.</div>
+        <div class="dialogue-line" id="fr-2" data-role="1"><span class="speaker-name">Thomas:</span> Et qu'est-ce que tu fais après ?</div>
+        <div class="dialogue-line" id="fr-3" data-role="2"><span class="speaker-name">Sophie:</span> Je prends une douche et je prends mon petit-déjeuner à huit heures moins le quart.</div>
+        <div class="dialogue-line" id="fr-4" data-role="1"><span class="speaker-name">Thomas:</span> Moi, je commence à travailler à neuf heures pile.</div>
+        <div class="dialogue-line" id="fr-5" data-role="2"><span class="speaker-name">Sophie:</span> C'est une longue journée ! Je termine toujours vers dix-sept heures.</div>
+    </div>
+
+    <div class="column portuguese-column">
+        <h2>Portugais</h2>
+        <div class="translation-line" id="pt-0">Sophie, a que horas você acorda normalmente?</div>
+        <div class="translation-line" id="pt-1">Eu acordo às sete horas, mas me levanto às sete e quinze.</div>
+        <div class="translation-line" id="pt-2">E o que você faz depois?</div>
+        <div class="translation-line" id="pt-3">Eu tomo um banho e tomo café da manhã às quinze para as oito.</div>
+        <div class="translation-line" id="pt-4">Eu começo a trabalhar às nove horas em ponto.</div>
+        <div class="translation-line" id="pt-5">É um dia longo! Eu termino sempre por volta das dezessete horas.</div>
+    </div>
+</div>
+
+<div class="grammar-section">
+    <h3>Grammaire: La Routine et l'Heure</h3>
+    <div class="grammar-grid">
+        <div>
+            <h4>Verbes Pronominaux</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Se réveiller</td><td>Acordar</td></tr>
+                <tr><td>Se lever</td><td>Levantar-se</td></tr>
+                <tr><td>Se doucher</td><td>Tomar banho</td></tr>
+            </table>
+        </div>
+        <div>
+            <h4>Dire l'Heure (As Horas)</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Et quart</td><td>E quinze / e quarto</td></tr>
+                <tr><td>Et demie</td><td>E meia</td></tr>
+                <tr><td>Moins le quart</td><td>Quinze para as...</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="tips">
+        <h4>💡 Dica:</h4>
+        <p>Em francês, a palavra <strong>"Heure"</strong> é obrigatória ao dizer as horas. Diferente do português onde podemos dizer "são sete e meia", em francês dizemos sempre <strong>"Il est sept heures et demie"</strong>.</p>
+    </div>
+</div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="index.html" style="text-decoration: none; color: #3498db; font-weight: bold;">← Retour au Menu Principal</a>
+    </div>
+
+    <script src="js/player.js"></script>
+</body>
+</html>

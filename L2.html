@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nombres et Argent - Dialogue</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div class="panel">
+    <div class="voice-selector">
+        <div>
+            <label>Voz do Thomas (M):</label><br>
+            <select id="voice1"></select>
+        </div>
+        <div>
+            <label>Voz da Sophie (F):</label><br>
+            <select id="voice2"></select>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="btn-play" onclick="lireDialogue()">▶ Play</button>
+        <button class="btn-pause" onclick="pauseAudio()">⏸ Pause</button>
+        <button class="btn-play" onclick="resumeAudio()">⏯ Retomar</button>
+        <button class="btn-stop" onclick="stopAudio()">⏹ Parar</button>
+        <label>Vitesse:</label>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9">
+        <span id="rate-val">0.9x</span>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="column french-column">
+        <h2>Français</h2>
+        <div class="dialogue-line" id="fr-0" data-role="1"><span class="speaker-name">Thomas:</span> Bonjour Sophie ! Combien coûtent ces oranges ?</div>
+        <div class="dialogue-line" id="fr-1" data-role="2"><span class="speaker-name">Sophie:</span> Elles coûtent trois euros le kilo. C'est un bon prix.</div>
+        <div class="dialogue-line" id="fr-2" data-role="1"><span class="speaker-name">Thomas:</span> D'accord. Je prends deux kilos, s'il vous plaît.</div>
+        <div class="dialogue-line" id="fr-3" data-role="2"><span class="speaker-name">Sophie:</span> Ça fait six euros. Est-ce que tu as de la monnaie ?</div>
+        <div class="dialogue-line" id="fr-4" data-role="1"><span class="speaker-name">Thomas:</span> Non, j'ai seulement un billet de cinquante euros.</div>
+        <div class="dialogue-line" id="fr-5" data-role="2"><span class="speaker-name">Sophie:</span> Pas de problème, je peux te rendre quarante-quatre euros.</div>
+    </div>
+
+    <div class="column portuguese-column">
+        <h2>Portugais</h2>
+        <div class="translation-line" id="pt-0">Bom dia Sophie! Quanto custam estas laranjas?</div>
+        <div class="translation-line" id="pt-1">Elas custam três euros o quilo. É um bom preço.</div>
+        <div class="translation-line" id="pt-2">Tudo bem. Eu levo dois quilos, por favor.</div>
+        <div class="translation-line" id="pt-3">Isso dá seis euros. Você tem troco (moedas)?</div>
+        <div class="translation-line" id="pt-4">Não, eu tenho apenas uma nota de cinquenta euros.</div>
+        <div class="translation-line" id="pt-5">Sem problema, eu posso te devolver quarenta e quatro euros.</div>
+    </div>
+</div>
+
+<div class="grammar-section">
+    <h3>Grammaire: Les Nombres et l'Argent</h3>
+    <div class="grammar-grid">
+        <div>
+            <h4>Nombres (Números)</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Un, Deux, Trois</td><td>Um, Dois, Três</td></tr>
+                <tr><td>Six (6) / Cinquante (50)</td><td>Seis / Cinquenta</td></tr>
+                <tr><td>Quarante-quatre (44)</td><td>Quarenta e quatro</td></tr>
+            </table>
+        </div>
+        <div>
+            <h4>Argent (Dinheiro)</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Combien coûte... ?</td><td>Quanto custa...?</td></tr>
+                <tr><td>Un billet</td><td>Uma nota (cédula)</td></tr>
+                <tr><td>La monnaie</td><td>O troco / moedas</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="tips">
+        <h4>💡 Dica Cultural:</h4>
+        <p>Na França, usa-se a vírgula para preços: <strong>3,50€</strong> diz-se "trois euros cinquante". "La monnaie" pode significar tanto as moedas metálicas quanto o troco que você recebe.</p>
+    </div>
+</div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="index.html" style="text-decoration: none; color: #3498db; font-weight: bold;">← Retour ao Menu Principal</a>
+    </div>
+
+    <script src="js/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professions et Travail - Dialogue</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div class="panel">
+    <div class="voice-selector">
+        <div>
+            <label>Voz do Thomas (M):</label><br>
+            <select id="voice1"></select>
+        </div>
+        <div>
+            <label>Voz da Sophie (F):</label><br>
+            <select id="voice2"></select>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="btn-play" onclick="lireDialogue()">▶ Play</button>
+        <button class="btn-pause" onclick="pauseAudio()">⏸ Pause</button>
+        <button class="btn-play" onclick="resumeAudio()">⏯ Retomar</button>
+        <button class="btn-stop" onclick="stopAudio()">⏹ Parar</button>
+        <label>Vitesse:</label>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9">
+        <span id="rate-val">0.9x</span>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="column french-column">
+        <h2>Français</h2>
+        <div class="dialogue-line" id="fr-0" data-role="1"><span class="speaker-name">Thomas:</span> Sophie, quel est ton métier exactement ?</div>
+        <div class="dialogue-line" id="fr-1" data-role="2"><span class="speaker-name">Sophie:</span> Je suis infirmière. Je travaille dans un grand hôpital à Paris. Et toi ?</div>
+        <div class="dialogue-line" id="fr-2" data-role="1"><span class="speaker-name">Thomas:</span> Je suis informaticien. Je travaille pour une entreprise technologique.</div>
+        <div class="dialogue-line" id="fr-3" data-role="2"><span class="speaker-name">Sophie:</span> Qu'est-ce que tu fais pendant ta journée de travail ?</div>
+        <div class="dialogue-line" id="fr-4" data-role="1"><span class="speaker-name">Thomas:</span> Je développe des logiciels et je participe à beaucoup de réunions.</div>
+        <div class="dialogue-line" id="fr-5" data-role="2"><span class="speaker-name">Sophie:</span> C'est intéressant ! Moi, je m'occupe des patients et j'aide les médecins.</div>
+    </div>
+
+    <div class="column portuguese-column">
+        <h2>Portugais</h2>
+        <div class="translation-line" id="pt-0">Sophie, qual é a sua profissão exatamente?</div>
+        <div class="translation-line" id="pt-1">Eu sou enfermeira. Trabalho em um grande hospital em Paris. E você?</div>
+        <div class="translation-line" id="pt-2">Eu sou informático (TI). Trabalho para uma empresa de tecnologia.</div>
+        <div class="translation-line" id="pt-3">O que você faz durante o seu dia de trabalho?</div>
+        <div class="translation-line" id="pt-4">Eu desenvolvo softwares e participo de muitas reuniões.</div>
+        <div class="translation-line" id="pt-5">É interessante! Eu cuido dos pacientes e ajudo os médicos.</div>
+    </div>
+</div>
+
+<div class="grammar-section">
+    <h3>Grammaire: Le Monde du Travail</h3>
+    <div class="grammar-grid">
+        <div>
+            <h4>Professions (Masculin/Féminin)</h4>
+            <table>
+                <tr><th>Masculin</th><th>Féminin</th></tr>
+                <tr><td>Infirmier</td><td>Infirmière</td></tr>
+                <tr><td>Informaticien</td><td>Informaticienne</td></tr>
+                <tr><td>Boulanger</td><td>Boulangère</td></tr>
+            </table>
+        </div>
+        <div>
+            <h4>Verbes et Actions</h4>
+            <table>
+                <tr><th>Français</th><th>Portugais</th></tr>
+                <tr><td>Travailler pour</td><td>Trabalhar para</td></tr>
+                <tr><td>S'occuper de</td><td>Cuidar de / Ocupar-se de</td></tr>
+                <tr><td>Aider</td><td>Ajudar</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="tips">
+        <h4>💡 Dica:</h4>
+        <p>Para dizer sua profissão, não use artigo (un/une). Diga apenas <strong>"Je suis médecin"</strong> e não "Je suis <s>un</s> médecin", a menos que você esteja adicionando um adjetivo como "Je suis un bon médecin".</p>
+    </div>
+</div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="index.html" style="text-decoration: none; color: #3498db; font-weight: bold;">← Retour au Menu Principal</a>
+    </div>
+
+    <script src="js/player.js"></script>
+</body>
+</html>
