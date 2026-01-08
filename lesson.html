@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Leçon</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="app">
+    <div class="panel" id="controls-panel" style="display:none">
+      <div class="voice-selector">
+        <div>
+          <label>Voz do Thomas (M):</label><br>
+          <select id="voice1"></select>
+        </div>
+        <div>
+          <label>Voz da Sophie (F):</label><br>
+          <select id="voice2"></select>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn-play" id="btn-play">▶ Play</button>
+        <button class="btn-pause" id="btn-pause">⏸ Pause</button>
+        <button class="btn-play" id="btn-resume">⏯ Retomar</button>
+        <button class="btn-stop" id="btn-stop">⏹ Parar</button>
+        <label>Vitesse:</label>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9">
+        <span id="rate-val">0.9x</span>
+      </div>
+    </div>
+
+    <main class="main-container" id="lesson-root">
+      <!-- rendered by JS -->
+    </main>
+
+    <section class="grammar-section" id="grammar-root" style="display:none">
+      <!-- grammar rendered by JS -->
+    </section>
+
+    <div id="not-found" style="max-width:800px;margin:40px auto;text-align:center;display:none">
+      <h2>Leçon introuvable</h2>
+      <p>La leçon demandée n'existe pas. Vérifiez le lien depuis l'index.</p>
+    </div>
+  </div>
+
+  <!-- lessons data removed from inline fallback: single source is data/lessons.json -->
+
+  <script>
+  // small helper: get query param
+  function getQueryParam(name){
+    const params = new URLSearchParams(window.location.search);
+    return params.get(name);
+  }
+  
+  function buildLessonDOM(lesson){
+    const root = document.getElementById('lesson-root');
+    root.innerHTML = '';
+
+    const title = document.createElement('h1');
+    title.textContent = lesson.title;
+    root.appendChild(title);
+
+    const container = document.createElement('div');
+    container.className = 'main-container';
+
+    // French column
+    const colFr = document.createElement('div'); colFr.className = 'column french-column';
+    const h2fr = document.createElement('h2'); h2fr.textContent = 'Français'; colFr.appendChild(h2fr);
+
+    // Portuguese column
+    const colPt = document.createElement('div'); colPt.className = 'column portuguese-column';
+    const h2pt = document.createElement('h2'); h2pt.textContent = 'Portugais'; colPt.appendChild(h2pt);
+
+    lesson.dialogue.forEach((line, i) => {
+      const fr = document.createElement('div');
+      fr.className = 'dialogue-line';
+      fr.id = 'fr-' + i;
+      fr.setAttribute('data-role', String(line.role || 1));
+      const span = document.createElement('span'); span.className = 'speaker-name'; span.textContent = line.speaker + ':';
+      fr.appendChild(span);
+      fr.appendChild(document.createTextNode(' ' + line.text));
+
+      const pt = document.createElement('div'); pt.className = 'translation-line'; pt.id = 'pt-' + i; pt.lang = 'pt-BR'; pt.textContent = line.translation || '';
+
+      colFr.appendChild(fr);
+      colPt.appendChild(pt);
+    });
+
+    container.appendChild(colFr);
+    container.appendChild(colPt);
+    root.appendChild(container);
+
+    // grammar
+    const grammarRoot = document.getElementById('grammar-root');
+    grammarRoot.style.display = 'block';
+    grammarRoot.innerHTML = '';
+    const h3 = document.createElement('h3'); h3.textContent = 'Grammaire: ' + (lesson.title || ''); grammarRoot.appendChild(h3);
+
+    const grid = document.createElement('div'); grid.className = 'grammar-grid';
+    if(lesson.grammar && lesson.grammar.sections && lesson.grammar.sections.length){
+      lesson.grammar.sections.forEach(sec => {
+        const box = document.createElement('div');
+        const h4 = document.createElement('h4'); h4.textContent = sec.title; box.appendChild(h4);
+        const table = document.createElement('table');
+        const thead = document.createElement('tr'); thead.innerHTML = '<th>Français</th><th>Portugais</th>'; table.appendChild(thead);
+        sec.items.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + (item.fr||'') + '</td><td>' + (item.pt||'') + '</td>';
+          table.appendChild(tr);
+        });
+        box.appendChild(table);
+        grid.appendChild(box);
+      });
+    }
+    grammarRoot.appendChild(grid);
+
+    // show controls
+    document.getElementById('controls-panel').style.display = '';
+  }
+
+  (function(){
+    const lessonId = getQueryParam('lesson');
+    // try to read lesson from URL fragment first (index passes full lesson JSON in fragment)
+    try{
+      const hash = window.location.hash || '';
+      if(hash.startsWith('#data=')){
+        const json = decodeURIComponent(hash.slice(6));
+        const lessonObj = JSON.parse(json);
+        if(lessonObj && Array.isArray(lessonObj.dialogue) && lessonObj.dialogue.length){
+          buildLessonDOM(lessonObj);
+          document.title = lessonObj.title + ' — Leçons';
+          return;
+        }
+      }
+    } catch(e){}
+
+    // (no localStorage or inline fallback) — fallback to fetching the canonical data by id
+
+    // fallback to fetch
+    fetch('data/lessons.json').then(r=>r.json()).then(data=>{
+      const lesson = data.lessons.find(l => l.id === lessonId || l.slug === lessonId || String(l.number) === lessonId);
+      if(!lesson){
+        document.getElementById('not-found').style.display = '';
+        return;
+      }
+      buildLessonDOM(lesson);
+      // set page title/meta
+      document.title = lesson.title + ' — ' + (data.site.title || 'Leçons');
+      const desc = document.querySelector('meta[name="description"]');
+      if(!desc){
+        const m = document.createElement('meta'); m.name='description'; m.content = lesson.metaDescription||data.site.description||''; document.head.appendChild(m);
+      } else { desc.content = lesson.metaDescription || data.site.description || ''; }
+    }).catch(err=>{
+      console.error(err);
+      // try localStorage again (if fetch blocked)
+      try{
+        const stored = localStorage.getItem('selectedLesson');
+        if(stored){ const lessonObj = JSON.parse(stored); buildLessonDOM(lessonObj); document.title = lessonObj.title + ' — Leçons'; return; }
+      }catch(e){}
+      document.getElementById('not-found').style.display = '';
+    });
+  })();
+  </script>
+
+  <script src="js/player.js"></script>
+</body>
+</html>

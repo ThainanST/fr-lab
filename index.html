@@ -3,116 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Cours de Français</title>
+    <title>Mon Cours de Français - Agregador</title>
     <link rel="stylesheet" href="css/main.css">
-</head>
+    <meta name="description" content="Agregador de lições de francês com diálogos A1.">
+  </head>
 <body>
 
 <div class="dashboard">
     <div class="header">
-        <h1>Mes Leçons de Français</h1>
+        <h1>🇫🇷 Mes Leçons de Français</h1>
         <p>Selecione uma lição para abrir o diálogo interativo</p>
     </div>
 
-    <div class="grid">
-        <a href="L1.html" class="card-link">
-            <div class="card">
-                <div class="lesson-number">1</div>
-                <h3>Se Présenter</h3>
-                <p>Aprenda saudações básicas, nomes e como iniciar uma conversa casual.</p>
-            </div>
-        </a>
-
-        <a href="L2.html" class="card-link">
-            <div class="card">
-                <div class="lesson-number">2</div>
-                <h3>Nombres et Argent</h3>
-                <p>Pratique números, preços e vocabulário para compras e pagamentos.</p>
-            </div>
-        </a>
-
-        <a href="L3.html" class="card-link">
-            <div class="card">
-                <div class="lesson-number">3</div>
-                <h3>Directions</h3>
-                <p>Como pedir informações de localização e entender direções na cidade.</p>
-            </div>
-        </a>
-
-        <a href="L4.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">4</div>
-                <h3>Restaurant</h3>
-                <p>Diálogos sobre como fazer pedidos e interagir em cafés.</p>
-            </div>
-        </a>
-
-        <a href="L5.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">5</div>
-                <h3>Famille et Relations</h3>
-                <p>Diálogos sobre a família e relações pessoais.</p>
-            </div>
-        </a>
-
-         <a href="L6.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">6</div>
-                <h3>Routine et Heures</h3>
-                <p>Converse sobre rotinas diárias e como dizer as horas.</p>
-            </div>
-        </a>
-
-        <a href="L7.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">7</div>
-                <h3>Loisirs et Goûts</h3>
-                <p>Converse sobre hobbies e preferências pessoais.</p>
-            </div>
-        </a>
-
-         <a href="L8.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">8</div>
-                <h3>Professions et Travail</h3>
-                <p>Converse sobre profissões e trabalho.</p>
-            </div>
-        </a>
-
-         <a href="L9.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">9</div>
-                <h3>Couleurs et Vêtements</h3>
-                <p>Converse sobre cores e roupas.</p>
-            </div>
-        </a>
-
-        <a href="L10.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">10</div>
-                <h3>Climat et Saisons</h3>
-                <p>Converse sobre clima e estações do ano.</p>
-            </div>
-        </a>
-
-        <a href="L11.html" class="card-link">
-            <div class="card" style="opacity: 0.9;">
-                <div class="lesson-number">11</div>
-                <h3>Santé et Corps Humain</h3>
-                <p>Converse sobre saúde e o corpo humano.</p>
-            </div>
-        </a>
-
-
-        <div class="card" style="opacity: 0.6; cursor: default;">
-            <div class="lesson-number" style="background: #95a5a6;">?</div>
-            <h3>Nova lição</h3>
-            <p>Em breve...</p>
-        </div>
-
-
+    <div class="grid" id="lessons-grid">
+        <!-- cards are injected here from data/lessons.json -->
     </div>
+    <!-- lessons data removed from inline fallback (single source of truth is data/lessons.json) -->
 </div>
+
+<!-- load JS data source (works over file://) -->
+<script src="data/lessons.js" defer></script>
+
+<script>
+  // build cards from data/lessons.json; fallback to inline #lessons-data for file:// users
+  function renderLessons(data){
+    const grid = document.getElementById('lessons-grid');
+    grid.innerHTML = '';
+    const lessons = (data.lessons || []).slice().sort((a,b) => (a.number||0) - (b.number||0));
+    lessons.forEach(lesson => {
+      const a = document.createElement('a');
+      a.className = 'card-link';
+      // link to lesson template using id/slug/number; store lesson in localStorage on click
+      // pass the full lesson object via URL fragment so lesson.html can render without additional fetch
+      try {
+        const payload = encodeURIComponent(JSON.stringify(lesson));
+        a.href = 'lesson.html#data=' + payload;
+      } catch (e) {
+        // fallback to id-only link if serialization fails
+        a.href = 'lesson.html?lesson=' + encodeURIComponent(lesson.id || lesson.slug || lesson.number);
+      }
+      a.dataset.lessonId = lesson.id || lesson.slug || lesson.number;
+
+      const card = document.createElement('div'); card.className = 'card';
+      if(lesson.status && lesson.status !== 'published') card.style.opacity = '0.6';
+
+      const num = document.createElement('div'); num.className = 'lesson-number'; num.textContent = lesson.number || '';
+      const h3 = document.createElement('h3'); h3.textContent = lesson.cards && lesson.cards.title ? lesson.cards.title : lesson.title;
+      const p = document.createElement('p'); p.textContent = lesson.cards && lesson.cards.description ? lesson.cards.description : (lesson.metaDescription || '');
+
+      card.appendChild(num);
+      card.appendChild(h3);
+      card.appendChild(p);
+      a.appendChild(card);
+      grid.appendChild(a);
+    });
+  }
+
+  // prefer the JS global (works via file://). If missing, try fetch.
+  if(window.LESSONS_DATA){
+    renderLessons(window.LESSONS_DATA);
+  } else {
+    fetch('data/lessons.json').then(r => r.json()).then(data => renderLessons(data)).catch(err => {
+      console.warn('Fetch failed and no window.LESSONS_DATA available:', err);
+      const grid = document.getElementById('lessons-grid');
+      grid.innerHTML = '<p style="padding:20px">Erro ao carregar lições.</p>';
+    });
+  }
+</script>
 
 </body>
 </html>
